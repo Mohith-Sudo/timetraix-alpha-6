@@ -1,0 +1,81 @@
+{% extends 'index.html' %}
+{% load i18n static %}
+{% block content %}
+<div class="oh-wrapper">
+  <div class="oh-card p-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <h2 class="oh-main__title mb-1">{% trans "Attendance cycle reports" %}</h2>
+        <p class="text-muted mb-0">
+          {% trans "Monthly calendar from the 26th to the 25th. Auto-emailed to HR on the 25th; download anytime here." %}
+        </p>
+        <p class="mb-0 mt-1">
+          <strong>{% trans "Current cycle" %}:</strong>
+          {{ current_start|date:"d M Y" }} → {{ current_end|date:"d M Y" }}
+        </p>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="oh-btn oh-btn--secondary" href="{% url 'attendance-cycle-report-download-latest' %}">
+          <ion-icon name="download-outline"></ion-icon>
+          {% trans "Download latest" %}
+        </a>
+        <form method="post" action="{% url 'attendance-cycle-report-generate' %}" class="d-inline">
+          {% csrf_token %}
+          <input type="hidden" name="send_mail" value="1">
+          <input type="hidden" name="force" value="1">
+          <button type="submit" class="oh-btn oh-btn--primary">
+            <ion-icon name="mail-outline"></ion-icon>
+            {% trans "Generate & email now" %}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="table-responsive">
+      <table class="oh-table w-100">
+        <thead>
+          <tr>
+            <th>{% trans "Period" %}</th>
+            <th>{% trans "Company" %}</th>
+            <th>{% trans "Generated" %}</th>
+            <th>{% trans "Email" %}</th>
+            <th>{% trans "Action" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for report in reports %}
+          <tr>
+            <td>{{ report.period_start|date:"d M Y" }} → {{ report.period_end|date:"d M Y" }}</td>
+            <td>{% if report.company_id %}{{ report.company_id }}{% else %}{% trans "All companies" %}{% endif %}</td>
+            <td>{{ report.generated_at }}</td>
+            <td>
+              {% if report.email_ok %}
+                <span class="text-success">{% trans "Sent" %}</span>
+                {% if report.emailed_at %}<br><small>{{ report.emailed_at }}</small>{% endif %}
+              {% elif report.email_detail %}
+                <span class="text-warning">{{ report.email_detail }}</span>
+              {% else %}
+                <span class="text-muted">{% trans "Not emailed" %}</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if report.file %}
+              <a class="oh-btn oh-btn--secondary oh-btn--small" href="{% url 'attendance-cycle-report-download' report.pk %}">
+                {% trans "Download" %}
+              </a>
+              {% else %}—{% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">
+              {% trans "No cycle reports yet. Use Generate & email now, or wait for the automatic 25th run." %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

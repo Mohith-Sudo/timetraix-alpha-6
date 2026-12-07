@@ -1,0 +1,36 @@
+{% load horillafilters %}
+<button
+    class="check checkin{% if geo_on %} geo-clock-btn{% endif %}"
+    {% if geo_on %}
+        data-clock-url="{% url 'clock-in' %}"
+    {% else %}
+        hx-post="{% url 'clock-in' %}"
+    {% endif %}
+    hx-target="#attendance-activity-container"
+    hx-swap="innerHTML"
+    hx-sync="#attendance-activity-container:replace"
+    hx-timeout="20000"
+    title="Login — stopwatch resumes today's worked time"
+>
+    <span class="date">
+        <i class="fa-solid fa-right-to-bracket pe-2"></i>
+        <span class="hr-Check-In-out-text">Login</span>
+        {% if request|is_timerunner_enabled and get_forecasted_at_work.has_attendance %}
+            <span class="at-work-seconds-display ms-2">{{ get_forecasted_at_work.forecasted_at_work|default:"00:00" }}</span>
+        {% endif %}
+    </span>
+    <span class="con">
+        {% if request|is_timerunner_enabled %}
+            <span class="at-work-seconds-display">{{ get_forecasted_at_work.forecasted_at_work|default:"00:00:00" }}</span>
+        {% else %}
+            Login
+        {% endif %}
+    </span>
+</button>
+<span
+    class="at_work_seconds"
+    data-at-work-seconds="{{ get_forecasted_at_work.forecasted_at_work_seconds|default:0 }}"
+    data-run="0"
+    style="display:none"
+></span>
+<script>run = 0</script>

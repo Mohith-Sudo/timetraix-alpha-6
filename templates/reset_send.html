@@ -1,0 +1,140 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071527">
+<title>Alpha · {% trans "Check your email" %}</title>
+<link rel="apple-touch-icon" sizes="180x180" href="{% if white_label_company.icon %}{{ white_label_company.icon.url }}{% else %}{% static 'favicons/apple-touch-icon.png' %}{% endif %}">
+<link rel="icon" type="image/png" href="{% if white_label_company.icon %}{{ white_label_company.icon.url }}{% else %}{% static 'favicons/favicon-32x32.png' %}{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/timetraix-cursor.css' %}">
+<link rel="preload" as="image" href="{% static 'images/ui/login-robot-thumbs-approved.png' %}?v=3">
+<style>
+:root{--ink:#061026;--indigo:#1e40af;--text:#0a192f;--sans:"Plus Jakarta Sans","Inter",-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--sans);background:radial-gradient(120% 90% at 20% 0%,#0c1e38 0%,#071325 55%,#040a14 100%);color:var(--text);display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:clamp(10px,2vh,24px);-webkit-font-smoothing:antialiased}
+.shell{width:min(1240px,100%);height:calc(100dvh - 2 * clamp(10px,2vh,24px));max-height:calc(100vh - 20px);min-height:0;display:grid;grid-template-columns:0.92fr 1.08fr;border-radius:32px;overflow:hidden;background:#f0f4f9;box-shadow:0 60px 120px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.art{position:relative;background:#050c1f;color:#fff;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(12px,2vh,24px);padding:clamp(28px,4vh,48px) clamp(28px,4vw,52px) clamp(24px,3vh,40px);min-height:0}
+.aurora{position:absolute;inset:-50% -40%;z-index:0;pointer-events:none;animation:auroraDrift 10s ease-in-out infinite alternate}
+.aurora-ribbon{position:absolute;border-radius:999px;filter:blur(85px);mix-blend-mode:screen;transform:rotate(-24deg)}
+.aurora-ribbon--a{width:78%;height:42%;left:-8%;top:8%;opacity:.48;background:linear-gradient(105deg,#0d9488 0%,#06b6d4 42%,#2563eb 88%)}
+.aurora-ribbon--b{width:72%;height:38%;left:14%;top:42%;opacity:.42;background:linear-gradient(115deg,#06b6d4 0%,#2563eb 55%,#0d9488 100%)}
+@keyframes auroraDrift{from{transform:translateX(-20%) translateY(3%)}to{transform:translateX(22%) translateY(-4%)}}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,12,31,.14) 0%,transparent 32%,transparent 56%,rgba(5,12,31,.78) 100%)}
+.preview{position:relative;z-index:2;width:min(370px,100%);height:clamp(120px,18vh,180px);margin:clamp(12px,2vh,28px) 0;flex:0 0 auto;align-self:flex-start}
+.glass{border:1px solid rgba(255,255,255,.16);border-radius:18px}
+.glass-badge{position:absolute;top:-18px;right:-28px;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:14px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(15,29,66,.55);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);animation:floatY 6s ease-in-out infinite alternate}
+.glass-badge__check{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#10b981}
+.glass-badge__check svg{width:12px;height:12px}
+.glass-card{position:absolute;bottom:0;left:0;width:340px;padding:20px 22px;background:rgba(15,29,66,.45);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);animation:floatY 6s ease-in-out infinite alternate}
+@keyframes floatY{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.glass-card__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.glass-card__label{font-size:13px;font-weight:600;color:#fff}
+.avatars{display:flex}.avatars span{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.85);margin-left:-8px;display:block}
+.avatars span:first-child{margin-left:0;background:linear-gradient(160deg,#34d399,#0f766e)}
+.avatars span:nth-child(2){background:linear-gradient(160deg,#60a5fa,#1d4ed8)}
+.avatars span:nth-child(3){background:linear-gradient(160deg,#a78bfa,#5b21b6)}
+.glass-card__body{display:flex;align-items:flex-end;gap:16px;height:64px}
+.wave{flex:1;height:52px}.wave path{fill:none;stroke:#818cf8;stroke-width:2.6}
+.bars{display:flex;align-items:flex-end;gap:5px;height:56px}
+.bars i{display:block;width:6px;border-radius:4px;background:linear-gradient(180deg,#93c5fd,#1d4ed8)}
+.bars i:nth-child(1){height:42%}.bars i:nth-child(2){height:70%}.bars i:nth-child(3){height:52%}.bars i:nth-child(4){height:88%}.bars i:nth-child(5){height:60%}
+.hero{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h2{margin:0 0 10px;font-weight:600;font-size:clamp(28px,3.6vw,46px);line-height:1.05;letter-spacing:-.035em;color:#fff;text-shadow:0 4px 24px rgba(3,8,22,.75)}
+.hero p{margin:0;max-width:30em;font-size:clamp(13px,1.4vw,15px);line-height:1.5;color:#fff}
+.live{margin-top:clamp(12px,2vh,24px);display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.dot{width:9px;height:9px;border-radius:50%;background:#2dd4bf}
+.live b{font-weight:600;font-size:14px;color:#fff}.live small{display:block;font-size:12px;color:rgba(255,255,255,.85);margin-top:2px}
+.panel{background:linear-gradient(135deg,#F8FAFF 0%,#E3EDFC 55%,#CADDF8 100%);display:grid;place-items:center;padding:clamp(20px,3.5vh,40px) clamp(18px,3vw,36px);position:relative}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 85% 55%,rgba(147,197,253,.22),transparent 60%);pointer-events:none}
+.panel>*{position:relative;z-index:1}
+.panel-inner{width:min(620px,100%)}
+.logo-wrap{display:flex;justify-content:center;margin-bottom:8px}
+.logo{width:min(112px,40%);height:auto;display:block;object-fit:contain}
+.recovery-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,200px);gap:24px;align-items:center}
+.confirm{text-align:center}
+.confirm-badge{width:48px;height:48px;margin:4px auto 14px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ecfdf5,#d1fae5);border:1px solid rgba(16,185,129,.28)}
+.confirm-badge svg{width:24px;height:24px;stroke:#059669;fill:none;stroke-width:2.2}
+h1{margin:0 0 8px;font-size:clamp(1.35rem,2.2vw,1.65rem);font-weight:700;color:#0f172a}
+.sub{margin:0 0 10px;color:#64748b;font-size:14px;line-height:1.5}
+.hint{margin:0 0 18px;color:#64748b;font-size:13px;line-height:1.5}
+.go{display:inline-flex;align-items:center;justify-content:center;width:100%;height:48px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;color:#fff;background:linear-gradient(135deg,#0a192f,#1e40af 55%,#2563eb);box-shadow:0 16px 30px -12px rgba(15,43,72,.65)}
+.robot-assist{position:relative;width:clamp(150px,18vw,200px);height:clamp(180px,22vh,220px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 4px 14px}
+.robot-bubble{position:absolute;z-index:6;left:50%;top:0;transform:translateX(-50%) translateY(-6px);white-space:nowrap;background:#F8FBFF;color:#0B1733;border:1px solid rgba(37,99,235,.22);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;box-shadow:0 6px 16px -8px rgba(15,43,72,.35)}
+.robot-bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;background:#F8FBFF;border-right:1px solid rgba(37,99,235,.22);border-bottom:1px solid rgba(37,99,235,.22);transform:rotate(45deg)}
+.float-icon{position:absolute;z-index:5;left:50%;top:18px;width:26px;height:26px;margin-left:48px;border-radius:9px;display:grid;place-items:center;background:#ECFDF5;border:1px solid rgba(16,185,129,.35)}
+.float-icon svg{width:14px;height:14px;stroke:#059669;fill:none;stroke-width:1.8}
+.robot-pos{position:relative;width:100%;height:clamp(170px,20vh,210px);display:flex;align-items:flex-end;justify-content:center}
+.robot-float{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;animation:robotFloat 3.1s ease-in-out infinite}
+.robot-pose{width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block;filter:drop-shadow(0 2px 6px rgba(15,43,72,.12))}
+.robot-shadow{position:absolute;left:50%;bottom:4px;width:58%;max-width:110px;height:12px;margin-left:-29%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(166,191,230,.55) 0%,rgba(166,191,230,0) 72%)}
+@keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.msgs{display:none}
+@media (max-width:900px){
+html,body{overflow:auto;height:auto}body{padding:0}
+.shell{grid-template-columns:1fr;height:auto;min-height:100dvh;border-radius:0}
+.art{min-height:280px}.preview{display:none}
+.recovery-row{grid-template-columns:1fr;justify-items:center}
+.robot-assist{order:2}
+}
+@media (prefers-reduced-motion:reduce){.aurora,.glass-card,.glass-badge,.robot-float{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<section class="art" aria-label="Viprove Infotech">
+<div class="aurora" aria-hidden="true">
+<div class="aurora-ribbon aurora-ribbon--a"></div>
+<div class="aurora-ribbon aurora-ribbon--b"></div>
+</div>
+<div class="veil"></div>
+<div class="preview" aria-hidden="true" style="position:relative">
+<div class="glass glass-card">
+<div class="glass-card__head"><span class="glass-card__label">Team pulse</span><div class="avatars"><span></span><span></span><span></span></div></div>
+<div class="glass-card__body">
+<svg class="wave" viewBox="0 0 160 52"><path d="M2 34 C16 12, 28 44, 44 26 S72 6, 90 28 118 46, 138 18 152 30, 158 24"/></svg>
+<div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+<div class="glass glass-badge">
+<span class="glass-badge__check"><svg viewBox="0 0 24 24" fill="none"><path d="M7.5 12.4l3 3L16.8 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span>Shift Synced • 09:00 AM</span>
+</div>
+</div>
+<div class="hero">
+<h2>{% trans "Forgot your password?" %}</h2>
+<p>{% trans "We’ll help you recover access to your workspace securely." %}</p>
+<div class="live"><span class="dot"></span><div><b>{% trans "Safe and secure account recovery." %}</b><small>{% trans "Encrypted reset links · privacy-safe responses" %}</small></div></div>
+</div>
+</section>
+<section class="panel">
+<div class="panel-inner">
+<div class="logo-wrap"><img class="logo" alt="Viprove Infotech" src="{% static 'images/ui/viprove-login-logo.png' %}?v=1"></div>
+<div class="recovery-row">
+<div class="confirm">
+<div class="confirm-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg></div>
+<h1>{% trans "Check your email" %}</h1>
+<p class="sub">{% trans "If an account exists with the provided details, password reset instructions will be sent." %}</p>
+<p class="hint">{% trans "Please check your spam or junk folder if you do not see the email." %}</p>
+<a class="go" href="{% url 'login' %}">{% trans "← Back to sign in" %}</a>
+</div>
+<aside class="robot-assist" aria-hidden="true">
+<div class="robot-bubble">{% trans "Check your email." %}</div>
+<div class="float-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg></div>
+<div class="robot-pos">
+<div class="robot-float">
+<img class="robot-pose" src="{% static 'images/ui/login-robot-thumbs-approved.png' %}?v=3" alt="" width="200" height="210">
+</div>
+<span class="robot-shadow"></span>
+</div>
+</aside>
+</div>
+</div>
+</section>
+</main>
+</body>
+</html>

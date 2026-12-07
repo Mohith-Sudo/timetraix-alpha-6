@@ -1,0 +1,128 @@
+<script>
+(function () {
+  if (window.openCalHolidayPopup) return;
+
+  function buildHolidayScene(scene, icon) {
+    if (scene === 'tricolor') {
+      return '<svg width="240" height="140" viewBox="0 0 240 140">' +
+        '<rect x="52" y="18" width="5" height="108" rx="2.5" fill="#e2e8f0"/>' +
+        '<circle cx="54.5" cy="16" r="4.5" fill="#fbbf24"/>' +
+        '<g class="cal-anim-wave">' +
+          '<rect x="57" y="22" width="120" height="24" rx="2" fill="#FF9933"/>' +
+          '<rect x="57" y="46" width="120" height="24" fill="#FFFFFF"/>' +
+          '<rect x="57" y="70" width="120" height="24" rx="2" fill="#138808"/>' +
+          '<g class="cal-anim-spin"><circle cx="117" cy="58" r="9" fill="none" stroke="#000080" stroke-width="1.8"/>' +
+          '<circle cx="117" cy="58" r="2" fill="#000080"/>' +
+          '<line x1="117" y1="49" x2="117" y2="67" stroke="#000080" stroke-width="1.1"/>' +
+          '<line x1="108" y1="58" x2="126" y2="58" stroke="#000080" stroke-width="1.1"/>' +
+          '<line x1="110.6" y1="51.6" x2="123.4" y2="64.4" stroke="#000080" stroke-width="1.1"/>' +
+          '<line x1="123.4" y1="51.6" x2="110.6" y2="64.4" stroke="#000080" stroke-width="1.1"/></g>' +
+        '</g>' +
+        '<circle class="cal-anim-spark" cx="195" cy="95" r="3" fill="#fbbf24"/>' +
+        '<circle class="cal-anim-spark" style="animation-delay:.7s" cx="208" cy="105" r="2.5" fill="#34d399"/>' +
+        '<circle class="cal-anim-spark" style="animation-delay:1.2s" cx="35" cy="95" r="3" fill="#fb923c"/>' +
+      '</svg>';
+    }
+    if (scene === 'diwali') {
+      return '<svg width="240" height="140" viewBox="0 0 240 140">' +
+        '<circle class="cal-anim-twinkle" cx="46" cy="34" r="2.5" fill="#fde047"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:.5s" cx="192" cy="30" r="3" fill="#fbbf24"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:1s" cx="120" cy="22" r="2.5" fill="#f9a8d4"/>' +
+        '<g class="cal-anim-spark"><circle cx="72" cy="64" r="2" fill="#fde047"/><circle cx="168" cy="64" r="2" fill="#fb923c"/></g>' +
+        '<g transform="translate(0,6)">' +
+          '<path d="M90 95 Q120 118 150 95 Z" fill="#b45309"/><ellipse cx="120" cy="95" rx="30" ry="7" fill="#f59e0b"/>' +
+          '<path class="cal-anim-flicker" d="M120 56 C130 72 130 88 120 92 C110 88 110 72 120 56 Z" fill="#fbbf24"/>' +
+          '<path class="cal-anim-flicker" d="M120 66 C125 76 125 86 120 89 C115 86 115 76 120 66 Z" fill="#fef08a"/>' +
+          '<path d="M44 102 Q66 120 88 102 Z" fill="#9a3412"/><ellipse cx="66" cy="102" rx="22" ry="5" fill="#d97706"/>' +
+          '<path class="cal-anim-flicker" style="animation-delay:.3s" d="M66 72 C73 84 73 96 66 99 C59 96 59 84 66 72 Z" fill="#fbbf24"/>' +
+          '<path d="M152 102 Q174 120 196 102 Z" fill="#9a3412"/><ellipse cx="174" cy="102" rx="22" ry="5" fill="#d97706"/>' +
+          '<path class="cal-anim-flicker" style="animation-delay:.6s" d="M174 72 C181 84 181 96 174 99 C167 96 167 84 174 72 Z" fill="#fbbf24"/>' +
+        '</g>' +
+      '</svg>';
+    }
+    if (scene === 'christmas') {
+      return '<svg width="240" height="140" viewBox="0 0 240 140">' +
+        '<circle class="cal-anim-snow" cx="42" cy="12" r="2.6" fill="#fff"/>' +
+        '<circle class="cal-anim-snow" style="animation-delay:.8s" cx="84" cy="6" r="2.2" fill="#e0f2fe"/>' +
+        '<circle class="cal-anim-snow" style="animation-delay:1.5s" cx="164" cy="10" r="2.6" fill="#fff"/>' +
+        '<circle class="cal-anim-snow" style="animation-delay:2.1s" cx="202" cy="4" r="2.2" fill="#e0f2fe"/>' +
+        '<rect x="112" y="106" width="16" height="20" rx="2" fill="#78350f"/>' +
+        '<polygon points="120,24 84,66 156,66" fill="#16a34a"/>' +
+        '<polygon points="120,44 74,88 166,88" fill="#15803d"/>' +
+        '<polygon points="120,64 64,110 176,110" fill="#166534"/>' +
+        '<polygon class="cal-anim-twinkle" points="120,10 123,18 132,18 125,23 127,31 120,26 113,31 115,23 108,18 117,18" fill="#fbbf24"/>' +
+        '<circle class="cal-anim-twinkle" cx="106" cy="58" r="3.5" fill="#f43f5e"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:.5s" cx="134" cy="76" r="3.5" fill="#38bdf8"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:1s" cx="96" cy="96" r="3.5" fill="#fbbf24"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:1.3s" cx="144" cy="100" r="3.5" fill="#f472b6"/>' +
+      '</svg>';
+    }
+    if (scene === 'moon') {
+      return '<svg width="240" height="140" viewBox="0 0 240 140">' +
+        '<g class="cal-anim-float">' +
+          '<path d="M132 28 A38 38 0 1 0 132 104 A29 31 0 1 1 132 28 Z" fill="#fde047"/>' +
+        '</g>' +
+        '<polygon class="cal-anim-twinkle" points="164,46 167,53 174,53 168,57 170,64 164,60 158,64 160,57 154,53 161,53" fill="#fef08a"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:.6s" cx="56" cy="38" r="2.8" fill="#bae6fd"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:1.1s" cx="188" cy="88" r="2.5" fill="#fde047"/>' +
+        '<circle class="cal-anim-twinkle" style="animation-delay:.3s" cx="72" cy="98" r="2.2" fill="#e0e7ff"/>' +
+      '</svg>';
+    }
+    if (scene === 'kite') {
+      return '<svg width="240" height="140" viewBox="0 0 240 140">' +
+        '<circle class="cal-anim-twinkle" cx="195" cy="30" r="16" fill="#fde047"/>' +
+        '<g class="cal-anim-float">' +
+          '<polygon points="105,22 135,48 105,82 75,48" fill="#ec4899"/>' +
+          '<polygon points="105,22 135,48 105,48" fill="#f59e0b"/>' +
+          '<line x1="105" y1="22" x2="105" y2="82" stroke="#fff" stroke-width="1.5"/>' +
+          '<line x1="75" y1="48" x2="135" y2="48" stroke="#fff" stroke-width="1.5"/>' +
+          '<path d="M105 82 Q92 98 108 112 T98 132" stroke="#fff" stroke-width="2" fill="none"/>' +
+        '</g>' +
+        '<g class="cal-anim-float" style="animation-delay:.7s">' +
+          '<polygon points="162,46 180,62 162,84 144,62" fill="#6366f1"/>' +
+          '<path d="M162 84 Q154 98 164 112" stroke="#fef08a" stroke-width="1.8" fill="none"/>' +
+        '</g>' +
+      '</svg>';
+    }
+    return '<svg width="240" height="140" viewBox="0 0 240 140">' +
+      '<circle class="cal-anim-twinkle" cx="55" cy="40" r="3" fill="#fbbf24"/>' +
+      '<circle class="cal-anim-twinkle" style="animation-delay:.5s" cx="185" cy="36" r="3.5" fill="#f472b6"/>' +
+      '<circle class="cal-anim-spark" cx="76" cy="96" r="3" fill="#34d399"/>' +
+      '<circle class="cal-anim-spark" style="animation-delay:.8s" cx="164" cy="98" r="3" fill="#60a5fa"/>' +
+      '<g class="cal-anim-float">' +
+        '<circle cx="120" cy="70" r="36" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>' +
+        '<text x="120" y="84" text-anchor="middle" font-size="44">' + (icon || '🎉') + '</text>' +
+      '</g>' +
+    '</svg>';
+  }
+
+  window.openCalHolidayPopup = function (el, ev) {
+    if (ev) ev.stopPropagation();
+    var overlay = document.getElementById('cal-holiday-popup-overlay');
+    if (!overlay) return;
+    if (overlay.parentElement !== document.body) {
+      document.body.appendChild(overlay);
+    }
+    var name = el.getAttribute('data-holiday-name') || 'Holiday';
+    var date = el.getAttribute('data-holiday-date') || '';
+    var icon = el.getAttribute('data-holiday-icon') || '🎉';
+    var category = el.getAttribute('data-holiday-category') || 'Holiday';
+    var scene = el.getAttribute('data-holiday-scene') || 'celebrate';
+    var significance = el.getAttribute('data-holiday-significance') || '';
+
+    var stage = document.getElementById('cal-hpop-stage');
+    stage.className = 'cal-hpop-stage cal-hpop-stage--' + scene;
+    document.getElementById('cal-hpop-scene').innerHTML = buildHolidayScene(scene, icon);
+    document.getElementById('cal-hpop-pill').textContent = category;
+    document.getElementById('cal-hpop-date').textContent = date;
+    document.getElementById('cal-hpop-title').textContent = icon + ' ' + name;
+    document.getElementById('cal-hpop-desc').textContent = significance;
+    overlay.classList.add('is-open');
+  };
+
+  window.closeCalHolidayPopup = function () {
+    var overlay = document.getElementById('cal-holiday-popup-overlay');
+    if (overlay) overlay.classList.remove('is-open');
+  };
+})();
+</script>

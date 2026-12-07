@@ -1,0 +1,4 @@
+/* Alpha cursors: glossy gradient arrow / hand / text beam (auth pages) */
+html, body, body * { cursor: url("/static/cursors/arrow.svg") 6 4, default; }
+a, button, [role="button"], label[for], select, summary, input[type="checkbox"], input[type="submit"], a *, button * { cursor: url("/static/cursors/hand.svg") 14 4, pointer; }
+input[type="text"], input[type="email"], input[type="password"], textarea { cursor: url("/static/cursors/text.svg") 16 16, text; }

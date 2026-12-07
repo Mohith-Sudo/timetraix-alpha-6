@@ -1,0 +1,46 @@
+﻿{% load static horillafilters attendancefilters i18n %}
+
+{% if request.user.employee_get %}
+    {% with get_forecasted_at_work=request.user.employee_get.get_forecasted_at_work geo_on=request|is_geofencing_enabled %}
+        {% if request.session.selected_company == "all" or request.user.employee_get.employee_work_info.company_id.id == request.session.selected_company|default:"-1"|add:"0" %}
+            {% if request|is_check_in_enabled %}
+                {% if clocked_in == True %}
+                    {% include "attendance/components/punch_logout.html" %}
+                {% elif clocked_in == False %}
+                    {% include "attendance/components/punch_login.html" %}
+                {% elif request.user|is_clocked_in and get_forecasted_at_work.has_attendance %}
+                    {% include "attendance/components/punch_logout.html" %}
+                {% else %}
+                    {% include "attendance/components/punch_login.html" %}
+                {% endif %}
+            {% endif %}
+        {% endif %}
+        {% if geo_on %}
+            <script>
+                if (!window.__geoClockBound) {
+                    window.__geoClockBound = true;
+                    document.addEventListener("click", function (ev) {
+                        var btn = ev.target.closest(".geo-clock-btn");
+                        if (!btn) return;
+                        ev.preventDefault();
+                        var url = btn.dataset.clockUrl;
+                        var go = function (finalUrl) {
+                            htmx.ajax("POST", finalUrl, {
+                                target: "#attendance-activity-container",
+                                swap: "innerHTML",
+                            });
+                        };
+                        if (!navigator.geolocation) { go(url); return; }
+                        navigator.geolocation.getCurrentPosition(
+                            function (pos) {
+                                go(url + "?latitude=" + pos.coords.latitude + "&longitude=" + pos.coords.longitude);
+                            },
+                            function () { go(url); },
+                            { enableHighAccuracy: false, timeout: 4000, maximumAge: 60000 }
+                        );
+                    });
+                }
+            </script>
+        {% endif %}
+    {% endwith %}
+{% endif %}

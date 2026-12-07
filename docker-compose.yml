@@ -1,0 +1,118 @@
+# Development Compose stack for Horilla HR.
+# Zero-config: `make dev` / `docker compose up --build`
+# Production: `make prod` (uses docker-compose.prod.yml + .env — see .env.dist)
+#
+# Dev secrets below are intentionally weak and for local use only.
+# Replaces the legacy docker-compose.yaml (Python 3.10 / runserver) stack.
+
+services:
+  web:
+    build: .
+    # Use bind-mounted entrypoint so SQLite skip / Timetraix fixes apply without rebuild.
+    entrypoint: ["/bin/bash", "/app/docker/entrypoint.sh"]
+    command: ["gunicorn", "timetraix.wsgi:application", "--config", "docker/gunicorn.conf.py", "--bind", "0.0.0.0:8000", "--access-logfile", "-", "--error-logfile", "-", "--log-level", "info"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - staticfiles:/app/staticfiles
+      - media:/app/media
+    environment:
+      - DEBUG=1
+      # nginx is the single proxy hop; lets django-axes read the real client IP
+      - AXES_PROXY_COUNT=1
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - CSRF_TRUSTED_ORIGINS=http://localhost:8000
+      - DATABASE_URL=sqlite:///data/TestDB.sqlite3
+      - DB_INIT_PASSWORD=dev-init-password-change-in-production
+      - REDIS_URL=redis://:horilla_pass@redis:6379/0
+      # Windows bind-mount: skip slow .po compile so web can become healthy
+      - HORILLA_SKIP_COMPILEMESSAGES=1
+      # Faster local restarts after the first successful collectstatic
+      - HORILLA_SKIP_COLLECTSTATIC=1
+      # Skip migrate/collectstatic on every boot (DB already migrated; avoids SQLite lock hangs)
+      - HORILLA_SKIP_RELEASE_TASKS=1
+      # Single worker on Windows Docker + SQLite avoids DB lock / open errors
+      - GUNICORN_WORKERS=1
+      - GUNICORN_THREADS=4
+      - GUNICORN_TIMEOUT=90
+
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health/"]
+      interval: 30s
+      timeout: 30s
+      # First boot applies every migration and collectstatic before gunicorn
+      # binds (about 5 minutes on an empty database). nginx waits for this
+      # check, so a shorter window makes a fresh `make prod` abort as unhealthy.
+      start_period: 10m
+      retries: 3
+
+  # Background jobs run here, NOT in the web workers. Keep this at exactly one
+  # replica: the jobs are not idempotent, so a second copy means a second
+  # payslip run and a second backup. Scaling `web` is safe; scaling this is not.
+  scheduler:
+    build: .
+    entrypoint: ["/bin/bash", "/app/docker/entrypoint.sh"]
+    command: python manage.py run_scheduler
+    volumes:
+      - .:/app
+      - media:/app/media
+    environment:
+      - DEBUG=1
+      # nginx is the single proxy hop; lets django-axes read the real client IP
+      - AXES_PROXY_COUNT=1
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - DATABASE_URL=sqlite:///data/TestDB.sqlite3
+      - DB_INIT_PASSWORD=dev-init-password-change-in-production
+      - REDIS_URL=redis://:horilla_pass@redis:6379/0
+      # web owns migrate/collectstatic; racing them from here can deadlock on
+      # DDL and would wipe STATIC_ROOT while web is serving from it.
+      - HORILLA_SKIP_RELEASE_TASKS=1
+      - HORILLA_SKIP_COMPILEMESSAGES=1
+    depends_on:
+      redis:
+        condition: service_healthy
+    # The image's HEALTHCHECK curls localhost:8000/health/, which only the web
+    # service serves. This container runs run_scheduler and binds no port, so
+    # the inherited check can never pass -- it reported "unhealthy" forever,
+    # and orchestrators that gate on health would restart-loop it. The prod
+    # overlay builds on this file, so disabling it here covers both stacks.
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass horilla_pass
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "horilla_pass", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      # Static only — /media/ is proxied to Django (protected_media). Do not
+      # mount the media volume here; an alias location would bypass auth.
+      - staticfiles:/static:ro
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      web:
+        condition: service_healthy
+    profiles: ["production"]
+
+volumes:
+  staticfiles:
+  media:
+  redis_data:
+  sqlite_data:

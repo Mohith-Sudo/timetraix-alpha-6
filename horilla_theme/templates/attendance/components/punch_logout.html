@@ -1,0 +1,36 @@
+{% load horillafilters %}
+<button
+    class="check checkout{% if geo_on %} geo-clock-btn{% endif %}"
+    {% if geo_on %}
+        data-clock-url="{% url 'clock-out' %}"
+    {% else %}
+        hx-post="{% url 'clock-out' %}"
+    {% endif %}
+    hx-target="#attendance-activity-container"
+    hx-swap="innerHTML"
+    hx-sync="#attendance-activity-container:replace"
+    hx-timeout="20000"
+    title="Logout — stopwatch is counting today's Login time"
+>
+    <span class="date">
+        <i class="fa-solid fa-right-from-bracket pe-2"></i>
+        <span class="hr-Check-In-out-text">Logout</span>
+        {% if request|is_timerunner_enabled %}
+            <span class="time-runner ms-2">{{ get_forecasted_at_work.forecasted_at_work|default:"00:00" }}</span>
+        {% endif %}
+    </span>
+    <span class="con">
+        {% if request|is_timerunner_enabled %}
+            <span class="time-runner">{{ get_forecasted_at_work.forecasted_at_work|default:"00:00:00" }}</span>
+        {% else %}
+            Logout
+        {% endif %}
+    </span>
+</button>
+<span
+    class="at_work_seconds"
+    data-at-work-seconds="{{ get_forecasted_at_work.forecasted_at_work_seconds|default:0 }}"
+    data-run="1"
+    style="display:none"
+></span>
+<script>run = 1</script>

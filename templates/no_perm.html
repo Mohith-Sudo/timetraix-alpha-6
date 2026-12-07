@@ -1,0 +1,42 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Alpha HRMS | {% trans "Access Denied" %}</title>
+        <link
+            rel="icon"
+            sizes="any"
+            href="{% if white_label_company.icon %}{{white_label_company.icon.url}}{% else %}{% static 'favicons/timetraix-icon.svg' %}{% endif %}"
+        >
+        <link rel="stylesheet" href='{% static "/build/css/style.min.css" %}'>
+        <link rel="stylesheet" href="{% static 'css/timetraix.css' %}">
+    </head>
+
+    <body>
+        <div class="oh-wrapper-main">
+            <div id="sidebar"></div>
+            <div id="main">
+                <!-- Navigation -->
+                <div id="mainNav"></div>
+                <!-- End of Navigation -->
+                <main :class="sidebarOpen ? 'oh-main__sidebar-visible' : ''">
+                    <div class="oh-wrapper">
+                        <div class="oh-404">
+                            <img
+                                src="{% static 'horilla_theme/assets/img/no-records.svg' %}"
+                                width="300"
+                                class="mx-auto mb-4"
+                                alt="{% trans 'Access denied' %}"
+                            >
+                            <h1 class="oh-404__title">{% trans "Access Denied" %}</h1>
+                            <p class="oh-404__subtitle">{% trans "You don't have permission to view this page." %}</p>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </body>
+</html>

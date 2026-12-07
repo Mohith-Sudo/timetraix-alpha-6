@@ -1,0 +1,747 @@
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE|default:'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071527">
+<title>Alpha · Sign in</title>
+<link rel="apple-touch-icon" sizes="180x180" href="{% if white_label_company.icon %}{{ white_label_company.icon.url }}{% else %}{% static 'favicons/apple-touch-icon.png' %}{% endif %}">
+<link rel="icon" type="image/png" href="{% if white_label_company.icon %}{{ white_label_company.icon.url }}{% else %}{% static 'favicons/favicon-32x32.png' %}{% endif %}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/timetraix-cursor.css' %}">
+<link rel="preload" as="image" href="{% static 'images/ui/login-robot-neutral.png' %}?v=3">
+<link rel="preload" as="image" href="{% static 'images/ui/login-robot-thinking.png' %}?v=3">
+<link rel="preload" as="image" href="{% static 'images/ui/login-robot-confused.png' %}?v=3">
+<link rel="preload" as="image" href="{% static 'images/ui/login-robot-thumbs-approved.png' %}?v=3">
+<style>
+:root{--ink:#061026;--indigo:#1e40af;--violet:#2563eb;--rose:#38bdf8;--champagne:#bae6fd;--sky:#0284c7;--text:#0a192f;--muted:#475569;--line:#cbd5e1;
+--sans:"Plus Jakarta Sans","Inter",-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--sans);background:radial-gradient(120% 90% at 20% 0%,#0c1e38 0%,#071325 55%,#040a14 100%);color:var(--text);display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:clamp(10px,2vh,24px);-webkit-font-smoothing:antialiased;scrollbar-width:none;-ms-overflow-style:none}
+body::-webkit-scrollbar{width:0;height:0;display:none}
+.shell{width:min(1240px,100%);height:calc(100dvh - 2 * clamp(10px,2vh,24px));max-height:calc(100vh - 20px);min-height:0;display:grid;grid-template-columns:0.92fr 1.08fr;border-radius:32px;overflow:hidden;background:#f0f4f9;box-shadow:0 60px 120px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+/* LEFT — Deep Navy; Shift Synced + Team Pulse in document flow (FP-matched) */
+.art{position:relative;background:#050c1f;color:#fff;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;gap:0;padding:clamp(36px,4.6vh,48px) clamp(28px,4vw,52px) clamp(24px,3vh,40px);min-height:0}
+.aurora{position:absolute;inset:-50% -40%;z-index:0;pointer-events:none;will-change:transform;animation:auroraDrift 10s ease-in-out infinite alternate}
+.aurora-ribbon{position:absolute;border-radius:999px;filter:blur(85px);pointer-events:none;mix-blend-mode:screen;transform:rotate(-24deg)}
+.aurora-ribbon--a{width:78%;height:42%;left:-8%;top:8%;opacity:.48;background:linear-gradient(105deg,#0d9488 0%,#06b6d4 42%,#2563eb 88%)}
+.aurora-ribbon--b{width:72%;height:38%;left:14%;top:42%;opacity:.42;background:linear-gradient(115deg,#06b6d4 0%,#2563eb 55%,#0d9488 100%)}
+@keyframes auroraDrift{from{transform:translateX(-20%) translateY(3%)}to{transform:translateX(22%) translateY(-4%)}}
+.cursor-bloom{position:absolute;width:380px;height:380px;margin-left:-190px;margin-top:-190px;left:0;top:0;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 70%);opacity:.85;transition:opacity .35s ease;will-change:transform;transform:translate(50%,40%)}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(5,12,31,.14) 0%,transparent 32%,transparent 56%,rgba(5,12,31,.78) 100%)}
+.dash{position:relative;z-index:2;width:min(270px,100%);flex:0 0 auto;align-self:center;perspective:800px;transform-style:preserve-3d;pointer-events:none}
+.glass-stage{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-end;gap:12px;transform-style:preserve-3d;transform:perspective(800px) rotateX(0) rotateY(0);transition:transform .18s ease-out;will-change:transform}
+.glass{border:1px solid rgba(255,255,255,.16);border-radius:14px}
+.glass-badge{position:relative;z-index:3;align-self:flex-end;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:12px;font-size:11px;font-weight:600;color:#ffffff;letter-spacing:.01em;background:rgba(15,29,66,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.18);box-shadow:0 16px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.18);animation:floatYDown 6s ease-in-out infinite alternate;animation-delay:.35s}
+@keyframes floatYDown{from{transform:translateY(0)}to{transform:translateY(5px)}}
+.glass-badge__check{width:18px;height:18px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.28),0 0 16px rgba(16,185,129,.55)}
+.glass-badge__check svg{width:10px;height:10px;display:block}
+.glass-card{position:relative;z-index:1;align-self:stretch;width:100%;max-width:270px;padding:14px 16px;border-radius:14px;background:rgba(15,29,66,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 45px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.2);animation:floatY 6s ease-in-out infinite alternate}
+@keyframes floatY{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+.glass-card__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.glass-card__label{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:#ffffff;text-shadow:0 2px 12px rgba(3,8,22,.55)}
+.avatars{display:flex;align-items:center}
+.avatars span{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);margin-left:-7px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.35);background-size:cover;background-position:center}
+.avatars span:first-child{margin-left:0;background-image:radial-gradient(circle at 35% 30%,#fde68a 0 18%,transparent 19%),linear-gradient(160deg,#34d399 0%,#0f766e 100%)}
+.avatars span:nth-child(2){background-image:radial-gradient(circle at 40% 28%,#e0f2fe 0 16%,transparent 17%),linear-gradient(160deg,#60a5fa 0%,#1d4ed8 100%)}
+.avatars span:nth-child(3){background-image:radial-gradient(circle at 38% 32%,#f5d0fe 0 17%,transparent 18%),linear-gradient(160deg,#a78bfa 0%,#5b21b6 100%)}
+.glass-card__body{display:flex;align-items:flex-end;gap:12px;height:46px}
+.wave{flex:1 1 auto;height:38px;overflow:visible}
+.wave path{fill:none;stroke:url(#pulseGrad);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 12px rgba(99,102,241,.7))}
+.bars{display:flex;align-items:flex-end;gap:4px;height:42px}
+.bars i{display:block;width:4.5px;border-radius:4px;background:linear-gradient(180deg,#93c5fd 0%,#6366f1 55%,#1d4ed8 100%);box-shadow:0 0 12px rgba(99,102,241,.55);opacity:.95;transform-origin:bottom center;animation:barPulse 1.8s ease-in-out infinite}
+.bars i:nth-child(1){height:42%;animation-delay:0s}.bars i:nth-child(2){height:70%;animation-delay:.12s}.bars i:nth-child(3){height:52%;animation-delay:.24s}.bars i:nth-child(4){height:88%;animation-delay:.36s}.bars i:nth-child(5){height:60%;animation-delay:.48s}
+@keyframes barPulse{0%,100%{transform:scaleY(1);opacity:.85}50%{transform:scaleY(1.18);opacity:1}}
+.art-spacer{flex:1 1 auto;min-height:0;position:relative;z-index:0;pointer-events:none}
+/* RIGHT — Arctic Blue Gradient (matched to approved Forgot Password) */
+.panel{
+  position:relative;display:grid;place-items:center;
+  padding:clamp(12px,2vh,22px) clamp(18px,3vw,36px) clamp(20px,3.5vh,40px);
+  overflow:hidden;min-height:0;scrollbar-width:none;-ms-overflow-style:none;
+  background:
+    radial-gradient(ellipse at 85% 55%,rgba(147,197,253,.25),transparent 60%),
+    linear-gradient(135deg,#F8FAFF 0%,#E3EDFC 55%,#CADDF8 100%);
+}
+.panel::-webkit-scrollbar{width:0;height:0;display:none}
+.panel-inner{width:min(620px,100%);display:block;position:relative;z-index:1}
+.form{width:100%;min-width:0}
+/* Robot sits beside email/password — NOT bottom-aligned to the whole form */
+.credentials-row{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:center;margin:0 0 4px}
+.credentials-row.has-robot{grid-template-columns:minmax(0,1fr) minmax(140px,200px)}
+.credentials-fields{min-width:0}
+.logo-wrap{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;align-self:center;width:100%;margin:12px 0;animation:floatY 6s ease-in-out infinite alternate}
+.logo{width:min(280px,78%);max-height:200px;height:auto;border-radius:0;background:transparent;padding:0;box-shadow:none;display:block;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(37,99,235,.35));transition:transform .18s ease-out,filter .25s ease;will-change:transform;cursor:pointer}
+.logo-wrap:hover .logo{filter:drop-shadow(0 18px 36px rgba(56,189,248,.55))}
+h1{margin:0 0 6px;font-family:"Plus Jakarta Sans","Inter",-apple-system,sans-serif;font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;letter-spacing:-.025em;line-height:1.25;text-align:center;white-space:nowrap;color:#0f172a}
+h1 .brand-grad{background:linear-gradient(135deg,#0f172a 0%,#1d4ed8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.sub{margin:0 0 18px;color:#64748b;font-size:14px;line-height:1.45;text-align:center}
+label{display:block;font-size:13px;font-weight:500;margin:0 0 6px}
+.field{position:relative;margin-bottom:14px}
+.field svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:18px;height:18px;stroke:#94a3b8;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+input[type=text],input[type=password]{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;padding:0 46px 0 46px;font:inherit;font-size:15px;color:var(--text);transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#94a3b8}
+input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(30,64,175,.16)}
+.eye{position:absolute;right:6px;top:50%;translate:0 -50%;width:42px;height:42px;border:0;background:none;border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.eye svg{position:static;translate:none}.eye:hover svg{stroke:var(--indigo)}
+.row{display:flex;justify-content:space-between;align-items:center;margin:2px 0 16px;font-size:13.5px}
+.row label{display:flex;gap:9px;align-items:center;margin:0;font-weight:400;color:var(--muted);cursor:pointer}
+.row input{accent-color:var(--indigo);width:16px;height:16px;margin:0}
+a{color:var(--indigo);font-weight:500;text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,.row input:focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.go{width:100%;height:48px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-weight:600;font-size:15px;color:#fff;background:linear-gradient(135deg,#0a192f,#1e40af 55%,#2563eb);box-shadow:0 16px 30px -12px rgba(15,43,72,.65),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .2s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:10px}
+.go:hover{transform:translateY(-1px);box-shadow:0 20px 34px -12px rgba(15,43,72,.75),inset 0 1px 0 rgba(255,255,255,.28)}
+.go svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .2s}.go:hover svg{translate:3px 0}
+.note{margin:14px 0 0;text-align:center;font-size:12px;color:#64748b}
+@media (max-width:900px){
+html,body{overflow:auto;height:auto}
+body{padding:0;place-items:stretch;scrollbar-width:thin}
+.shell{grid-template-columns:1fr;height:auto;min-height:100dvh;max-height:none;border-radius:0}
+.art{padding:28px 22px;min-height:auto}
+.dash{width:100%;max-width:270px}
+.panel{padding:28px 20px 48px;overflow:visible}
+.panel-inner{width:min(420px,100%)}
+.credentials-row,.credentials-row.has-robot{grid-template-columns:1fr;justify-items:center;gap:12px}
+.robot-assist{order:2;margin:0 auto}
+.credentials-fields{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.msgs{position:fixed;z-index:60;top:18px;left:50%;transform:translateX(-50%);display:grid;gap:8px;width:min(440px,calc(100% - 32px))}
+.msg{padding:13px 16px;border-radius:14px;font-size:14px;font-weight:500;color:#fff;background:linear-gradient(135deg,#e11d48,#f43f5e);box-shadow:0 18px 40px -12px rgba(225,29,72,.6);animation:in .5s cubic-bezier(.16,1,.3,1) both}
+.msg.success,.msg.info{background:linear-gradient(135deg,#0a192f,#1e40af);box-shadow:0 18px 40px -12px rgba(15,43,72,.6)}
+@keyframes in{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.form>*{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.form>*:nth-child(2){animation-delay:.06s}.form>*:nth-child(3){animation-delay:.12s}.form>*:nth-child(4){animation-delay:.18s}.form>*:nth-child(5){animation-delay:.24s}.form>*:nth-child(6){animation-delay:.3s}.form>*:nth-child(7){animation-delay:.36s}.form>*:nth-child(8){animation-delay:.42s}.form>*:nth-child(9){animation-delay:.48s}
+.go[disabled]{opacity:.9;pointer-events:none}
+.go .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:sp .7s linear infinite;display:none}
+.go.loading .spin{display:inline-block}.go.loading svg.arrow,.go.loading .go-check{display:none}
+.go .go-check{display:none;width:18px;height:18px}
+.go.success{background:linear-gradient(135deg,#047857,#10b981 55%,#34d399);box-shadow:0 16px 30px -12px rgba(16,185,129,.55),0 0 0 4px rgba(16,185,129,.18),inset 0 1px 0 rgba(255,255,255,.28)}
+.go.success .spin,.go.success svg.arrow{display:none}.go.success .go-check{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* Password auth feedback — scoped to the password field only */
+.field--password{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.field--password.is-invalid input,
+.field--password.is-invalid input:focus{
+border-color:#EF4444!important;
+background:rgba(239,68,68,.05)!important;
+box-shadow:0 0 0 4px rgba(239,68,68,.16)!important;
+}
+.field--password.is-invalid .field-icon{stroke:#EF4444}
+.field--password.is-invalid .eye svg{stroke:#EF4444}
+.field--password.is-shaking{animation:pwShake .4s cubic-bezier(.22,1,.36,1)}
+@keyframes pwShake{
+0%{transform:translateX(0)}
+15%{transform:translateX(-6px)}
+30%{transform:translateX(5px)}
+45%{transform:translateX(-4px)}
+60%{transform:translateX(3px)}
+75%{transform:translateX(-2px)}
+100%{transform:translateX(0)}
+}
+.error-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:-2px 0 10px;min-height:0}
+.field-error{display:flex;align-items:flex-start;gap:8px;margin:0;padding:0 2px;font-size:12.5px;line-height:1.35;color:#DC2626;opacity:0;max-height:0;overflow:hidden;transform:translateY(-4px);pointer-events:none;flex:1 1 auto;min-width:0;transition:opacity .28s ease,transform .28s ease,max-height .28s ease}
+.field-error.is-visible{opacity:1;max-height:40px;transform:none;pointer-events:auto}
+.field-error svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;stroke:#EF4444;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;animation:alertPop .45s cubic-bezier(.22,1,.36,1) both}
+.cant-remember{flex:0 0 auto;font-size:12.5px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-2px);transition:opacity .28s ease,transform .28s ease}
+.error-row.has-error .cant-remember{opacity:1;pointer-events:auto;transform:none}
+@keyframes alertPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+.recovery-hint{margin:0 0 12px;padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.4;color:#1e3a8a;background:rgba(37,99,235,.06);border:1px solid rgba(37,99,235,.16);opacity:0;max-height:0;overflow:hidden;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease,max-height .3s ease,margin .3s ease,padding .3s ease}
+.recovery-hint.is-visible{opacity:1;max-height:96px;transform:none;padding:8px 10px;margin:0 0 12px}
+/* Robot assistant — aligned to credentials; nested layers avoid transform conflicts */
+.robot-assist{position:relative;width:clamp(150px,18vw,200px);min-height:clamp(180px,22vh,220px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 4px 14px;opacity:0;pointer-events:none;transition:opacity .32s cubic-bezier(.22,1,.36,1);align-self:center}
+.robot-assist.is-visible{opacity:1;pointer-events:auto}
+.robot-assist[hidden]{display:none!important}
+.robot-pos{position:relative;width:100%;height:clamp(170px,20vh,210px);display:flex;align-items:flex-end;justify-content:center}
+.robot-float{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;animation:robotFloat 3.1s ease-in-out infinite;will-change:transform}
+.robot-tilt{position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 18%;animation:robotTilt 3.6s ease-in-out infinite}
+.robot-stage{position:relative;z-index:2;width:100%;height:100%;display:grid;place-items:end center}
+.robot-pose{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block;opacity:0;transition:opacity .3s ease;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(15,43,72,.12))}
+.robot-pose.is-active{opacity:1;z-index:2}
+.robot-shadow{position:absolute;z-index:1;left:50%;bottom:4px;width:58%;max-width:110px;height:12px;margin-left:-29%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(166,191,230,.55) 0%,rgba(166,191,230,0) 72%);animation:robotShadow 3.1s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes robotFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes robotTilt{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(3deg)}}
+.robot-assist[data-state="entry"] .robot-tilt{animation-duration:4.2s}
+.robot-assist[data-state="1"] .robot-tilt{animation-name:robotTiltThink}
+@keyframes robotTiltThink{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}}
+.robot-assist[data-state="4"] .robot-tilt{animation:none;transform:rotate(0)}
+@keyframes robotShadow{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(.82);opacity:.45}}
+.robot-marks{position:absolute;z-index:5;left:50%;top:2px;transform:translateX(-50%);display:flex;gap:4px;align-items:flex-end;height:18px;pointer-events:none}
+.robot-marks span{display:block;width:14px;height:14px;font-size:14px;line-height:1;font-weight:700;color:#2563EB;opacity:0;transform:translateY(4px);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.robot-assist[data-state="entry"] .robot-marks span,
+.robot-assist[data-state="0"] .robot-marks span,
+.robot-assist[data-state="4"] .robot-marks span{opacity:0!important;animation:none!important}
+.robot-assist[data-state="1"] .robot-marks span:nth-child(1),
+.robot-assist[data-state="2"] .robot-marks span,
+.robot-assist[data-state="3"] .robot-marks span:nth-child(-n+3){opacity:1;transform:none;animation:qFloat 2.2s ease-in-out infinite}
+.robot-assist[data-state="2"] .robot-marks span:nth-child(2){animation-delay:.1s}
+.robot-assist[data-state="2"] .robot-marks span:nth-child(3),.robot-assist[data-state="3"] .robot-marks span:nth-child(3){animation-delay:.2s}
+.robot-assist[data-state="3"] .robot-marks span:nth-child(2){animation-delay:.1s}
+@keyframes qFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.robot-bubble{position:absolute;z-index:6;left:50%;top:0;transform:translateX(-50%) translateY(-2px) scale(.96);opacity:0;pointer-events:none;white-space:nowrap;background:#F8FBFF;color:#0B1733;border:1px solid rgba(37,99,235,.22);border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;line-height:1.2;box-shadow:0 6px 16px -8px rgba(15,43,72,.35);transition:opacity .25s ease,transform .25s ease}
+.robot-bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;margin-left:-4px;background:#F8FBFF;border-right:1px solid rgba(37,99,235,.22);border-bottom:1px solid rgba(37,99,235,.22);transform:rotate(45deg)}
+.robot-assist[data-state="3"] .robot-bubble.is-on,
+.robot-assist[data-state="4"] .robot-bubble.is-on{opacity:1;transform:translateX(-50%) translateY(-6px) scale(1)}
+.robot-assist.is-paused .robot-float,.robot-assist.is-paused .robot-tilt,.robot-assist.is-paused .robot-shadow,.robot-assist.is-paused .robot-marks span{animation-play-state:paused!important}
+a.forgot-link{border-radius:6px;transition:box-shadow .3s ease,color .2s ease}
+a.forgot-link.is-pulse{animation:forgotPulse 1.6s ease-in-out infinite;box-shadow:0 0 0 0 rgba(37,99,235,.35)}
+@keyframes forgotPulse{0%{box-shadow:0 0 0 0 rgba(37,99,235,.28)}70%{box-shadow:0 0 0 8px rgba(37,99,235,0)}100%{box-shadow:0 0 0 0 rgba(37,99,235,0)}}
+.recovery-toast{position:fixed;z-index:80;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);width:min(420px,calc(100% - 32px));padding:14px 16px;border-radius:16px;background:rgba(15,23,42,.94);color:#f8fafc;font-size:13.5px;line-height:1.45;box-shadow:0 20px 50px -18px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;display:flex;gap:12px;align-items:flex-start}
+.recovery-toast.is-visible{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.recovery-toast button{margin-left:auto;flex:0 0 auto;border:0;background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 10px;border-radius:9px;cursor:pointer}
+.recovery-toast button:hover{background:rgba(255,255,255,.2)}
+.msgs .msg[data-auth-invalid]{display:none}
+.setup{display:flex;gap:14px;justify-content:center;margin-top:18px;font-size:13.5px}
+.setup button{background:none;border:0;color:var(--indigo);font:inherit;font-weight:500;cursor:pointer;padding:0}
+.oh-modal{display:none;position:fixed;inset:0;z-index:70;background:rgba(6,5,14,.62);place-items:center;backdrop-filter:blur(6px)}
+.oh-modal--show{display:grid}.oh-modal__dialog{background:#fff;border-radius:22px;padding:26px;width:min(480px,calc(100% - 32px));max-height:90vh;overflow:auto}
+@media (max-width:1100px){h1{font-size:1.75rem;white-space:normal}}
+@media (prefers-reduced-motion:reduce){
+.aurora,.glass-card,.glass-badge,.bars i,.logo-wrap{animation:none!important}
+.glass-stage,.logo{transition:none!important;transform:none!important}
+.cursor-bloom{display:none!important}
+.field--password.is-shaking,a.forgot-link.is-pulse,.field-error svg,.robot-float,.robot-tilt,.robot-shadow,.robot-marks span{animation:none!important}
+.field-error,.recovery-hint,.recovery-toast,.robot-assist,.robot-bubble,.cant-remember,.robot-pose{transition:none!important}
+}
+</style>
+</head>
+<body>
+{% if messages %}<div class="msgs" role="status" aria-live="polite">{% for message in messages %}<div class="msg {{ message.tags }}"{% if "auth_invalid" in message.tags %} data-auth-invalid{% endif %}>{{ message }}</div>{% endfor %}</div>{% endif %}
+<main class="shell">
+<section class="art" id="loginArt" aria-label="Viprove Infotech">
+<div class="aurora" aria-hidden="true">
+<div class="aurora-ribbon aurora-ribbon--a"></div>
+<div class="aurora-ribbon aurora-ribbon--b"></div>
+</div>
+<div class="cursor-bloom" id="cursorBloom" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="art-spacer" aria-hidden="true"></div>
+<div class="logo-wrap" id="logoWrap">
+<img class="logo" id="loginLogo" alt="{% if white_label_company.icon %}{{ white_label_company_name|default:'Alpha' }}{% else %}Viprove Infotech{% endif %}" src="{% if white_label_company.icon %}{{ white_label_company.icon.url }}{% else %}{% static 'images/ui/viprove-login-logo.png' %}?v=1{% endif %}">
+</div>
+<div class="art-spacer" aria-hidden="true"></div>
+<div class="dash" aria-hidden="true">
+<div class="glass-stage" id="glassStage">
+<div class="glass glass-badge">
+<span class="glass-badge__check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.5 12.4l3 3L16.8 9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span>Shift Synced • 09:00 AM</span>
+</div>
+<div class="glass glass-card">
+<div class="glass-card__head">
+<span class="glass-card__label">Team pulse</span>
+<div class="avatars" aria-hidden="true">
+<span title="Alex"></span>
+<span title="Priya"></span>
+<span title="Sam"></span>
+</div>
+</div>
+<div class="glass-card__body">
+<svg class="wave" viewBox="0 0 160 52" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#38bdf8"/>
+<stop offset="55%" stop-color="#818cf8"/>
+<stop offset="100%" stop-color="#a78bfa"/>
+</linearGradient>
+</defs>
+<path d="M2 34 C16 12, 28 44, 44 26 S72 6, 90 28 118 46, 138 18 152 30, 158 24"/>
+</svg>
+<div class="bars"><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="panel">
+<div class="panel-inner" id="panelInner">
+<form class="form" method="post" id="loginForm">
+{% csrf_token %}
+<h1 id="welcomeTitle">{% trans "Welcome to" %} <span class="brand-grad">Alpha</span></h1>
+<p class="sub">{% trans "People, time, leave and payroll — one calm workspace." %}</p>
+<div class="credentials-row" id="credentialsRow">
+<div class="credentials-fields">
+<label for="username">{% trans "Email or username" %}</label>
+<div class="field"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><input id="username" name="username" type="text" placeholder="{% filter escapejs %}{% trans 'name@company.com or username' %}{% endfilter %}" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></div>
+<label for="password">{% trans "Password" %}</label>
+<div class="field field--password" id="passwordField">
+<svg class="field-icon" id="passwordIcon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<input id="password" name="password" type="password" placeholder="{% filter escapejs %}{% trans 'Enter your password' %}{% endfilter %}" autocomplete="current-password" required aria-describedby="passwordError">
+<button class="eye" type="button" id="eye" aria-label="{% filter escapejs %}{% trans 'Show password' %}{% endfilter %}" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="error-row" id="errorRow">
+<p class="field-error" id="passwordError" role="alert" aria-live="assertive" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+<span>{% trans "Incorrect username or password." %}</span>
+</p>
+{% if not initialize_database %}<a class="cant-remember" id="cantRemember" href="{% url 'forgot-password' %}">{% trans "Can't remember?" %}</a>{% endif %}
+</div>
+</div>
+<aside class="robot-assist" id="robotAssist" hidden aria-hidden="true" data-state="0">
+<div class="robot-bubble" id="robotBubble" aria-hidden="true"></div>
+<div class="robot-marks" id="robotMarks" aria-hidden="true"><span>?</span><span>?</span><span>?</span></div>
+<div class="robot-pos">
+<div class="robot-float">
+<div class="robot-tilt">
+<div class="robot-stage">
+<img class="robot-pose is-active" id="robotPoseA" src="{% static 'images/ui/login-robot-neutral.png' %}?v=3" alt="" width="200" height="210" decoding="async">
+<img class="robot-pose" id="robotPoseB" src="{% static 'images/ui/login-robot-neutral.png' %}?v=3" alt="" width="200" height="210" decoding="async">
+</div>
+</div>
+</div>
+<span class="robot-shadow" aria-hidden="true"></span>
+</div>
+</aside>
+</div>
+<p class="recovery-hint" id="recoveryHint" hidden>
+{% trans "Having trouble signing in? Try resetting your password." %}
+<span class="recovery-next" id="recoveryNext" hidden> {% trans "One more unsuccessful attempt will open password recovery." %}</span>
+</p>
+{% if not initialize_database %}<div class="row"><label><input type="hidden" name="remember_me" value="0"><input type="checkbox" name="remember_me" value="1">{% trans "Remember me" %}</label><a class="forgot-link" id="forgotLink" href="{% url 'forgot-password' %}">{% trans "Forgot password?" %}</a></div>{% else %}<div style="height:12px"></div>{% endif %}
+<button class="go" type="submit" id="go"><span>{% trans "Sign in" %}</span><i class="spin" aria-hidden="true"></i><svg class="go-check" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5.5 12.5l4.2 4.2L18.5 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="recovery-toast" id="recoveryToast" role="status" aria-live="polite" hidden>
+<span>{% trans "Let's help you recover access to your account." %}</span>
+<button type="button" id="cancelRecovery">{% trans "Stay here" %}</button>
+</div>
+{% if initialize_database %}<div class="setup"><a href="{% url 'initialize-database' %}">{% trans "Initialize Database" %}</a><button type="button" id="demoBtn">{% trans "Load Demo Data" %}</button></div>{% endif %}
+<p class="note">{% trans "Secure access for your people operations" %}</p>
+</form>
+</div>
+</section>
+</main>
+{% if initialize_database %}<div class="oh-modal" id="dataLoadAuthentication" role="dialog"><div class="oh-modal__dialog">{% include "demo_database/auth_load_data.html" %}</div></div>{% endif %}
+<script>
+(function () {
+  var eye = document.getElementById('eye');
+  var pw = document.getElementById('password');
+  var user = document.getElementById('username');
+  var form = document.getElementById('loginForm');
+  var go = document.getElementById('go');
+  var goLabel = go ? go.querySelector('span') : null;
+  var pwField = document.getElementById('passwordField');
+  var pwError = document.getElementById('passwordError');
+  var errorRow = document.getElementById('errorRow');
+  var recoveryHint = document.getElementById('recoveryHint');
+  var recoveryNext = document.getElementById('recoveryNext');
+  var forgotLink = document.getElementById('forgotLink');
+  var recoveryToast = document.getElementById('recoveryToast');
+  var cancelRecovery = document.getElementById('cancelRecovery');
+  var credentialsRow = document.getElementById('credentialsRow');
+  var robotAssist = document.getElementById('robotAssist');
+  var robotPoseA = document.getElementById('robotPoseA');
+  var robotPoseB = document.getElementById('robotPoseB');
+  var robotBubble = document.getElementById('robotBubble');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pendingTimer = null;
+  var recoveryTimer = null;
+  var submitting = false;
+  var recoveryArmed = false;
+  var errorHold = false;
+  var poseFlip = false;
+  var activePoseKey = '';
+  /* Visual interaction only — never persisted. Axes/backend keep real security. */
+  var visualFails = 0;
+  var uiState = 'IDLE';
+  var forgotUrl = forgotLink ? forgotLink.getAttribute('href') : '/forgot-password/';
+  var ROBOT_SRC = {
+    entry: "{% static 'images/ui/login-robot-neutral.png' %}?v=3",
+    1: "{% static 'images/ui/login-robot-thinking.png' %}?v=3",
+    2: "{% static 'images/ui/login-robot-confused.png' %}?v=3",
+    3: "{% static 'images/ui/login-robot-confused.png' %}?v=3",
+    4: "{% static 'images/ui/login-robot-thumbs-approved.png' %}?v=3"
+  };
+  var ROBOT_BUBBLE = {
+    3: "{% filter escapejs %}{% trans "What is my password?" %}{% endfilter %}",
+    4: "{% filter escapejs %}{% trans "Let's go and reset it." %}{% endfilter %}"
+  };
+  Object.keys(ROBOT_SRC).forEach(function (k) {
+    var img = new Image();
+    img.src = ROBOT_SRC[k];
+  });
+
+  function normId(v) { return String(v || '').trim().toLowerCase(); }
+
+  function purgeStaleVisualStorage() {
+    try {
+      Object.keys(sessionStorage).forEach(function (k) {
+        if (k.indexOf('txLoginFails:') === 0) sessionStorage.removeItem(k);
+      });
+    } catch (e) {}
+  }
+
+  function clearPasswordError() {
+    if (!pwField) return;
+    errorHold = false;
+    pwField.classList.remove('is-invalid', 'is-shaking');
+    if (pwError) { pwError.hidden = true; pwError.classList.remove('is-visible'); }
+    if (errorRow) errorRow.classList.remove('has-error');
+  }
+
+  function showPasswordError() {
+    if (!pwField || !pwError) return;
+    errorHold = true;
+    pwField.classList.add('is-invalid');
+    pwError.hidden = false;
+    if (errorRow) errorRow.classList.add('has-error');
+    requestAnimationFrame(function () { pwError.classList.add('is-visible'); });
+    if (!reduce) {
+      pwField.classList.remove('is-shaking');
+      void pwField.offsetWidth;
+      pwField.classList.add('is-shaking');
+      setTimeout(function () { pwField.classList.remove('is-shaking'); }, 450);
+    }
+  }
+
+  function crossfadePose(src) {
+    if (!robotPoseA || !robotPoseB || !src) return;
+    if (src === activePoseKey) return;
+    activePoseKey = src;
+    var incoming = poseFlip ? robotPoseA : robotPoseB;
+    var outgoing = poseFlip ? robotPoseB : robotPoseA;
+    poseFlip = !poseFlip;
+    if (incoming.getAttribute('src') !== src) incoming.setAttribute('src', src);
+    incoming.classList.add('is-active');
+    outgoing.classList.remove('is-active');
+  }
+
+  function setRecoveryHint(count) {
+    if (recoveryHint) {
+      if (count >= 3 && count < 4) {
+        recoveryHint.hidden = false;
+        requestAnimationFrame(function () { recoveryHint.classList.add('is-visible'); });
+        if (recoveryNext) recoveryNext.hidden = count !== 3;
+      } else {
+        recoveryHint.classList.remove('is-visible');
+        recoveryHint.hidden = true;
+        if (recoveryNext) recoveryNext.hidden = true;
+      }
+    }
+    if (forgotLink) {
+      if (count >= 3) forgotLink.classList.add('is-pulse');
+      else forgotLink.classList.remove('is-pulse');
+    }
+  }
+
+  function renderRobot(mode) {
+    if (!robotAssist || !credentialsRow) return;
+    if (mode === 'hidden') {
+      robotAssist.classList.remove('is-visible');
+      robotAssist.hidden = true;
+      robotAssist.setAttribute('aria-hidden', 'true');
+      robotAssist.setAttribute('data-state', '0');
+      credentialsRow.classList.remove('has-robot');
+      activePoseKey = '';
+      if (robotBubble) { robotBubble.classList.remove('is-on'); robotBubble.textContent = ''; }
+      return;
+    }
+    credentialsRow.classList.add('has-robot');
+    robotAssist.hidden = false;
+    robotAssist.setAttribute('aria-hidden', 'true');
+    robotAssist.setAttribute('data-state', mode === 'entry' ? 'entry' : String(mode));
+    if (ROBOT_SRC[mode]) crossfadePose(ROBOT_SRC[mode]);
+    if (robotBubble) {
+      if (ROBOT_BUBBLE[mode]) {
+        robotBubble.textContent = ROBOT_BUBBLE[mode];
+        robotBubble.classList.add('is-on');
+      } else {
+        robotBubble.textContent = '';
+        robotBubble.classList.remove('is-on');
+      }
+    }
+    requestAnimationFrame(function () { robotAssist.classList.add('is-visible'); });
+  }
+
+  function setUiState(next) {
+    uiState = next;
+    if (next === 'IDLE') {
+      renderRobot('hidden');
+      setRecoveryHint(0);
+      return;
+    }
+    if (next === 'PASSWORD_ENTRY') {
+      renderRobot('entry');
+      setRecoveryHint(0);
+      return;
+    }
+    if (next === 'FAILED_ATTEMPT_1') { renderRobot(1); setRecoveryHint(1); return; }
+    if (next === 'FAILED_ATTEMPT_2') { renderRobot(2); setRecoveryHint(2); return; }
+    if (next === 'FAILED_ATTEMPT_3') { renderRobot(3); setRecoveryHint(3); return; }
+    if (next === 'FAILED_ATTEMPT_4' || next === 'RECOVERY_NAVIGATION') {
+      renderRobot(4);
+      setRecoveryHint(4);
+      return;
+    }
+    if (next === 'AUTH_SUCCESS') {
+      renderRobot('hidden');
+      setRecoveryHint(0);
+    }
+  }
+
+  function cancelAutoRecovery() {
+    if (recoveryTimer) { clearTimeout(recoveryTimer); recoveryTimer = null; }
+    recoveryArmed = false;
+    if (recoveryToast) {
+      recoveryToast.classList.remove('is-visible');
+      recoveryToast.hidden = true;
+    }
+  }
+
+  function startAutoRecovery() {
+    if (recoveryArmed || recoveryTimer) return;
+    recoveryArmed = true;
+    setUiState('RECOVERY_NAVIGATION');
+    if (recoveryToast) {
+      recoveryToast.hidden = false;
+      requestAnimationFrame(function () { recoveryToast.classList.add('is-visible'); });
+    }
+    recoveryTimer = setTimeout(function () {
+      recoveryTimer = null;
+      var id = normId(user && user.value);
+      var target = forgotUrl;
+      if (id) {
+        target += (forgotUrl.indexOf('?') >= 0 ? '&' : '?') + 'email=' + encodeURIComponent(id);
+      }
+      /* Fresh visual sequence when user returns — do not persist recovery UI. */
+      visualFails = 0;
+      document.body.style.transition = reduce ? '' : 'opacity .35s ease';
+      if (!reduce) document.body.style.opacity = '0';
+      setTimeout(function () { window.location.assign(target); }, reduce ? 0 : 320);
+    }, 2200);
+  }
+
+  function resetVisualInteraction() {
+    visualFails = 0;
+    cancelAutoRecovery();
+    clearPasswordError();
+    setUiState('IDLE');
+    if (document.body) document.body.style.opacity = '';
+  }
+
+  function setLoading() {
+    if (!go || !goLabel) return;
+    uiState = 'AUTHENTICATING';
+    go.classList.remove('success');
+    go.classList.add('loading');
+    go.setAttribute('disabled', 'disabled');
+    goLabel.textContent = '{% filter escapejs %}{% trans "Signing in..." %}{% endfilter %}';
+  }
+
+  function restoreButton() {
+    if (!go || !goLabel) return;
+    go.classList.remove('loading', 'success');
+    go.removeAttribute('disabled');
+    goLabel.textContent = '{% filter escapejs %}{% trans "Sign in" %}{% endfilter %}';
+    submitting = false;
+    if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+  }
+
+  function setSuccessThenGo(url) {
+    visualFails = 0;
+    cancelAutoRecovery();
+    setUiState('AUTH_SUCCESS');
+    if (!go || !goLabel) { window.location.assign(url || '/'); return; }
+    go.classList.remove('loading');
+    go.classList.add('success');
+    goLabel.textContent = '{% filter escapejs %}{% trans "Signed in successfully" %}{% endfilter %}';
+    setTimeout(function () { window.location.assign(url || '/'); }, reduce ? 200 : 900);
+  }
+
+  function registerInvalidAttempt() {
+    visualFails += 1;
+    showPasswordError();
+    if (visualFails === 1) setUiState('FAILED_ATTEMPT_1');
+    else if (visualFails === 2) setUiState('FAILED_ATTEMPT_2');
+    else if (visualFails === 3) setUiState('FAILED_ATTEMPT_3');
+    else if (visualFails >= 4) {
+      setUiState('FAILED_ATTEMPT_4');
+      startAutoRecovery();
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!robotAssist) return;
+    if (document.hidden) robotAssist.classList.add('is-paused');
+    else robotAssist.classList.remove('is-paused');
+  });
+
+  if (eye && pw) {
+    eye.addEventListener('click', function () {
+      var show = pw.type === 'password'; pw.type = show ? 'text' : 'password';
+      eye.setAttribute('aria-pressed', String(show));
+      eye.setAttribute('aria-label', show ? '{% filter escapejs %}{% trans "Hide password" %}{% endfilter %}' : '{% filter escapejs %}{% trans "Show password" %}{% endfilter %}');
+    });
+  }
+
+  function enterPasswordMode() {
+    if (visualFails > 0) return;
+    if (uiState === 'IDLE' || uiState === 'PASSWORD_ENTRY') setUiState('PASSWORD_ENTRY');
+  }
+
+  if (pw) {
+    pw.addEventListener('focus', enterPasswordMode);
+    pw.addEventListener('input', function (ev) {
+      /* Only clear red error after a real user edit — not programmatic fills. */
+      var typed = !ev.inputType || /^(insert|delete|replace)/.test(ev.inputType);
+      if (typed && errorHold) clearPasswordError();
+      if (recoveryArmed) cancelAutoRecovery();
+      enterPasswordMode();
+    });
+  }
+  if (user) {
+    user.addEventListener('input', function (ev) {
+      var typed = !ev.inputType || /^(insert|delete|replace)/.test(ev.inputType);
+      if (typed) clearPasswordError();
+      cancelAutoRecovery();
+      /* New identifier → fresh visual sequence (backend Axes untouched). */
+      visualFails = 0;
+      if (pw && pw.value) setUiState('PASSWORD_ENTRY');
+      else setUiState('IDLE');
+    });
+  }
+  if (cancelRecovery) {
+    cancelRecovery.addEventListener('click', function () {
+      cancelAutoRecovery();
+      if (visualFails >= 4) visualFails = 3;
+      setUiState(visualFails > 0 ? 'FAILED_ATTEMPT_' + Math.min(visualFails, 3) : 'PASSWORD_ENTRY');
+    });
+  }
+  window.addEventListener('pagehide', cancelAutoRecovery);
+  window.addEventListener('pageshow', function (ev) {
+    cancelAutoRecovery();
+    if (ev.persisted) resetVisualInteraction();
+  });
+
+  purgeStaleVisualStorage();
+  resetVisualInteraction();
+
+  /* Classic non-AJAX POST leaves ?auth=invalid — count once for THIS load only. */
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('auth') === 'invalid') {
+      registerInvalidAttempt();
+      params.delete('auth');
+      var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+      window.history.replaceState({}, document.title, clean);
+    }
+  } catch (e) {}
+
+  if (form && go) {
+    form.addEventListener('submit', function (ev) {
+      if (!form.checkValidity()) return;
+      if (submitting) { ev.preventDefault(); return; }
+      ev.preventDefault();
+      submitting = true;
+      if (recoveryArmed) cancelAutoRecovery();
+      setLoading();
+      pendingTimer = setTimeout(function () { restoreButton(); }, 20000);
+
+      var body = new FormData(form);
+      fetch(form.getAttribute('action') || window.location.href, {
+        method: 'POST',
+        body: body,
+        credentials: 'same-origin',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'Accept': 'application/json'
+        }
+      }).then(function (res) {
+        return res.text().then(function (raw) {
+          var data = null;
+          if (raw) {
+            try { data = JSON.parse(raw); } catch (e) { data = null; }
+          }
+          return { res: res, data: data, raw: raw };
+        });
+      }).then(function (payload) {
+        if (!payload) return;
+        var res = payload.res;
+        var data = payload.data || {};
+        var status = res.status;
+
+        /* Successful auth (JSON contract from login_user). */
+        if (data.ok === true && data.redirect) {
+          setSuccessThenGo(data.redirect);
+          return;
+        }
+
+        restoreButton();
+
+        /*
+         * Qualifying visual failures:
+         * - 401 + {ok:false,error:'invalid'} from login_user
+         * - 429 Axes lockout / rate limit JSON (same UX feedback; do not
+         *   silently restore the button — that was the observed regression)
+         * - HTML fallback redirect carrying ?auth=invalid
+         */
+        var isInvalidJson = data.error === 'invalid' || status === 401;
+        var isAxesLockout = status === 429 || (data && typeof data.failure_limit !== 'undefined');
+        var isAuthInvalidRedirect = status >= 300 && status < 400 && /[?&]auth=invalid\b/.test(String(res.headers.get('Location') || ''));
+        var isHtmlInvalid = !payload.data && typeof payload.raw === 'string' && /auth[_-]?invalid|Invalid username or password/i.test(payload.raw);
+
+        if (isInvalidJson || isAxesLockout || isAuthInvalidRedirect || isHtmlInvalid) {
+          registerInvalidAttempt();
+          return;
+        }
+
+        /* Profile / archived account — show error, do not advance fail counter. */
+        if (data.error === 'archived' || data.error === 'profile' || status === 403) {
+          showPasswordError();
+          return;
+        }
+
+        /* Network / unexpected responses — restore UI only. */
+      }).catch(function () {
+        restoreButton();
+      });
+    });
+  }
+
+  var demo = document.getElementById('demoBtn');
+  if (demo) { demo.addEventListener('click', function () { document.getElementById('dataLoadAuthentication').classList.toggle('oh-modal--show'); }); }
+
+  var art = document.getElementById('loginArt');
+  var bloom = document.getElementById('cursorBloom');
+  var stage = document.getElementById('glassStage');
+  if (art && bloom && stage && !reduce) {
+    var nx = 0.5, ny = 0.4, tx = 0.5, ty = 0.4;
+    function tick() {
+      nx += (tx - nx) * 0.12;
+      ny += (ty - ny) * 0.12;
+      var rect = art.getBoundingClientRect();
+      bloom.style.transform = 'translate(' + (nx * rect.width) + 'px,' + (ny * rect.height) + 'px)';
+      var ry = (nx - 0.5) * 18;
+      var rx = (0.5 - ny) * 12;
+      stage.style.transform = 'perspective(800px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+      requestAnimationFrame(tick);
+    }
+    art.addEventListener('mousemove', function (e) {
+      var rect = art.getBoundingClientRect();
+      tx = (e.clientX - rect.left) / rect.width;
+      ty = (e.clientY - rect.top) / rect.height;
+      bloom.style.opacity = '1';
+    });
+    art.addEventListener('mouseleave', function () {
+      tx = 0.5; ty = 0.4; bloom.style.opacity = '0.55';
+    });
+    requestAnimationFrame(tick);
+  }
+
+  var logoWrap = document.getElementById('logoWrap');
+  var loginLogo = document.getElementById('loginLogo');
+  if (logoWrap && loginLogo && !reduce) {
+    logoWrap.addEventListener('mousemove', function (e) {
+      var r = logoWrap.getBoundingClientRect();
+      var x = (e.clientX - r.left) / r.width - 0.5;
+      var y = (e.clientY - r.top) / r.height - 0.5;
+      loginLogo.style.transform = 'perspective(700px) translate3d(' + (x * 18).toFixed(1) + 'px,' + (y * 14).toFixed(1) + 'px,0) rotateX(' + (-y * 16).toFixed(2) + 'deg) rotateY(' + (x * 20).toFixed(2) + 'deg) scale(1.06)';
+    });
+    logoWrap.addEventListener('mouseleave', function () {
+      loginLogo.style.transform = '';
+    });
+  }
+})();
+</script>
+</body>
+</html>

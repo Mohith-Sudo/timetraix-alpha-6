@@ -1,0 +1,17 @@
+{
+    "name": "Alpha HRMS",
+    "short_name": "Alpha",
+    "description": "Alpha Human Resource Management System",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#F5F8FF",
+    "theme_color": "#2563EB",
+    "icons": [
+      {
+        "src": "/static/favicons/timetraix-icon.svg",
+        "sizes": "any",
+        "type": "image/svg+xml",
+        "purpose": "any maskable"
+      }
+    ]
+  }
