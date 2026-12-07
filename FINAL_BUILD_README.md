@@ -22,7 +22,7 @@ After you clone or download this repository, follow the steps below. When Docker
 **Option A — clone with Git**
 
 ```bat
-git clone https://github.com/<YOUR_GITHUB_USER>/timetraix-alpha-6.git
+git clone https://github.com/Mohith-Sudo/timetraix-alpha-6.git
 cd timetraix-alpha-6
 ```
 
